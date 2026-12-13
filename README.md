@@ -1,5 +1,9 @@
 # HA AOD Cards
 
+[![Release](https://img.shields.io/github/v/release/sashko2000/ha-aod-cards)](https://github.com/sashko2000/ha-aod-cards/releases/latest)
+[![Validate](https://github.com/sashko2000/ha-aod-cards/actions/workflows/validate.yml/badge.svg)](https://github.com/sashko2000/ha-aod-cards/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Dashboard cards for [HA AOD Panel](https://github.com/sashko2000/ha-aod-panel), an Android app that draws a
 Home Assistant dashboard on top of Samsung's Always On Display. The cards give the dashboard editor proper
 fields for what the phone can draw, and render a matching dark preview in the browser.
@@ -7,6 +11,8 @@ fields for what the phone can draw, and render a matching dark preview in the br
 The app also understands the built-in `gauge`, `tile`, `entities`, `heading` and `markdown` cards, so these
 cards are optional. They add: units and decimals, color thresholds, battery-bar thresholds and words by sign,
 all editable in the visual editor.
+
+<img src="docs/cards.png" width="320" alt="The cards in the Home Assistant dashboard">
 
 ## Cards
 
