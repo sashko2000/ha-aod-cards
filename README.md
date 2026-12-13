@@ -55,4 +55,12 @@ entities:
   - { entity: sensor.battery_level_phone, name: Phone, state_entity: sensor.battery_state_phone }
 ```
 
+## License
+
 MIT.
+
+## Support
+
+If this project saved you some time, you can buy me a coffee:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/sashko2000)
