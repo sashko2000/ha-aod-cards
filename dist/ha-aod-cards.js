@@ -7,7 +7,7 @@
  * No build step, no dependencies: plain custom elements, editors via <ha-form>.
  * MIT. https://github.com/sashko2000/ha-aod-cards
  */
-const VERSION = "1.0.0";
+const VERSION = "1.0.2";
 
 const C = {
   white: "#f5f5f5", gray: "#bebebe", dim: "#8c8c8c", track: "#3c3c3c",
@@ -15,7 +15,14 @@ const C = {
   barTrack: "#262626", devBlue: "#467db9", devGreen: "#5aaa73", devAmber: "#be913c", devRed: "#c8554b",
 };
 const NAMED = { red: C.red, yellow: C.amber, amber: C.amber, orange: C.amber, green: C.green, blue: C.blue, gray: C.gray, white: C.white };
-const color = (c) => (c && NAMED[c]) || c || C.white;
+// Only named colors or a strict #hex pass: the value ends up in style/stroke attributes of innerHTML.
+const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+const color = (c) => {
+  if (typeof c !== "string") return C.white;
+  const k = c.trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(NAMED, k)) return NAMED[k];
+  return HEX.test(k) ? k : C.white;
+};
 
 const base = `
   :host { display: block; }
@@ -52,7 +59,8 @@ function nameOf(hass, id) {
 function fmt(v, decimals) {
   if (v === null) return "—";
   const d = decimals === undefined || decimals === null || decimals === "" ? (Math.abs(v) >= 100 || Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1) : Number(decimals);
-  return v.toFixed(d).replace(".", (1.5).toLocaleString().includes(",") ? "," : ".");
+  const dd = Number.isFinite(d) ? Math.max(0, Math.min(6, Math.trunc(d))) : 0;
+  return v.toFixed(dd).replace(".", (1.5).toLocaleString().includes(",") ? "," : ".");
 }
 // thresholds: [{from: 0, color: red}, ...] → color for a value
 function threshold(th, v, fallback) {
@@ -61,7 +69,7 @@ function threshold(th, v, fallback) {
   [...th].sort((a, b) => Number(a.from) - Number(b.from)).forEach((t) => { if (v >= Number(t.from)) col = color(t.color); });
   return col;
 }
-function esc(s) { return String(s ?? "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
 
 class AodBase extends HTMLElement {
   setConfig(config) { this._config = config; this._render(); }
